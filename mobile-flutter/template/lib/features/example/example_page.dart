@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:my_app/core/auth/auth_notifier.dart';
 import 'package:my_app/features/example/example_notifier.dart';
 import 'package:my_app/features/example/widgets/example_add_field.dart';
@@ -10,20 +10,22 @@ class ExamplePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final examples = ref.watch(exampleNotifierProvider);
+    final examples = ref.watch(exampleProvider);
     return Scaffold(
       appBar: AppBar(
         title: const Text('Examples'),
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),
-            onPressed: () => ref.read(authNotifierProvider.notifier).logout(),
+            onPressed: () => ref.read(authProvider.notifier).logout(),
           ),
         ],
       ),
       body: Column(
         children: [
-          ExampleAddField(onSubmit: (name) => ref.read(exampleNotifierProvider.notifier).add(name)),
+          ExampleAddField(
+            onSubmit: (name) => ref.read(exampleProvider.notifier).add(name),
+          ),
           Expanded(
             child: examples.when(
               loading: () => const Center(child: CircularProgressIndicator()),

@@ -1,31 +1,35 @@
-# エージェントのエントリポイント
-.PHONY: check gen test golden run screenshot format analyze
+# The generated client is a separate Dart package with its own build_runner.
+.PHONY: setup check format format-check analyze test golden gen gen-check run screenshot
+FORMAT = find lib test integration_test -path lib/generated -prune -o -name '*.dart' ! -name '*.g.dart' ! -name '*.freezed.dart' -exec dart format
 
-# 全部通ったら「この中身で check が通った」と記録する。終了時の門番（check-gate.sh）がこれを見る
-check: format-check analyze test gen-check
+setup: gen
+
+check: gen-check format-check analyze test
 	@test ! -f .claude/hooks/common/check-gate.sh || bash .claude/hooks/common/check-gate.sh record
 
 format:
-	dart format lib test
+	$(FORMAT) {} +
 
 format-check:
-	dart format --output=none --set-exit-if-changed lib test
+	$(FORMAT) --output=none --set-exit-if-changed {} +
 
 analyze:
-	flutter analyze --fatal-infos
+	flutter analyze --no-pub --fatal-infos
 
 test:
-	flutter test
+	flutter test --no-pub
 
 golden:
-	flutter test --update-goldens test/
+	flutter test --no-pub --update-goldens test/
 
 gen:
-	openapi-generator generate -c openapi-generator.yaml
-	dart run build_runner build --delete-conflicting-outputs
+	sh tool/generate-client.sh
+	flutter pub get
+	dart run build_runner build
 
 gen-check: gen
-	git diff --exit-code -- lib/generated '*.g.dart' '*.freezed.dart' || (echo "generated code is stale: commit the output of 'make gen'" && exit 1)
+	git diff --exit-code -- lib/generated '*.g.dart' '*.freezed.dart'
+	@test -z "$$(git ls-files --others --exclude-standard -- lib/generated '*.g.dart' '*.freezed.dart')" || (echo "Stage the generated files after 'make gen'"; exit 1)
 
 run:
 	flutter run

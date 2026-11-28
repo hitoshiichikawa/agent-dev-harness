@@ -9,19 +9,19 @@ part 'router.g.dart';
 /// ルート定義はこのファイルだけ。認証ガードもここ。
 @riverpod
 GoRouter router(Ref ref) {
-  final auth = ref.watch(authNotifierProvider);
+  final auth = ref.watch(authProvider);
   return GoRouter(
     initialLocation: '/',
     redirect: (context, state) {
-      final loggedIn = auth.valueOrNull != null;
+      final loggedIn = auth.value != null;
       final onLogin = state.matchedLocation == '/login';
       if (!loggedIn && !onLogin) return '/login';
       if (loggedIn && onLogin) return '/';
       return null;
     },
     routes: [
-      GoRoute(path: '/login', builder: (_, __) => const LoginPage()),
-      GoRoute(path: '/', builder: (_, __) => const ExamplePage()),
+      GoRoute(path: '/login', builder: (_, _) => const LoginPage()),
+      GoRoute(path: '/', builder: (_, _) => const ExamplePage()),
     ],
   );
 }

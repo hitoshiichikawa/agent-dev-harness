@@ -11,7 +11,11 @@ class FakeExampleRepository implements ExampleRepository {
   Future<List<Example>> list({int limit = 20}) async => List.of(_items);
   @override
   Future<Example> create(String name) async {
-    final e = Example(id: 'id-${_items.length}', name: name, createdAt: DateTime.now());
+    final e = Example(
+      id: 'id-${_items.length}',
+      name: name,
+      createdAt: DateTime.now(),
+    );
     _items.add(e);
     return e;
   }
@@ -20,24 +24,28 @@ class FakeExampleRepository implements ExampleRepository {
 void main() {
   test('add trims and prepends', () async {
     final container = ProviderContainer(
-      overrides: [exampleRepositoryProvider.overrideWithValue(FakeExampleRepository())],
+      overrides: [
+        exampleRepositoryProvider.overrideWithValue(FakeExampleRepository()),
+      ],
     );
     addTearDown(container.dispose);
 
-    await container.read(exampleNotifierProvider.future);
-    await container.read(exampleNotifierProvider.notifier).add('  hello  ');
+    await container.read(exampleProvider.future);
+    await container.read(exampleProvider.notifier).add('  hello  ');
 
-    final items = container.read(exampleNotifierProvider).requireValue;
+    final items = container.read(exampleProvider).requireValue;
     expect(items.single.name, 'hello');
   });
 
   test('add ignores blank', () async {
     final container = ProviderContainer(
-      overrides: [exampleRepositoryProvider.overrideWithValue(FakeExampleRepository())],
+      overrides: [
+        exampleRepositoryProvider.overrideWithValue(FakeExampleRepository()),
+      ],
     );
     addTearDown(container.dispose);
-    await container.read(exampleNotifierProvider.future);
-    await container.read(exampleNotifierProvider.notifier).add('   ');
-    expect(container.read(exampleNotifierProvider).requireValue, isEmpty);
+    await container.read(exampleProvider.future);
+    await container.read(exampleProvider.notifier).add('   ');
+    expect(container.read(exampleProvider).requireValue, isEmpty);
   });
 }

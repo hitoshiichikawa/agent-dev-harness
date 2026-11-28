@@ -14,11 +14,16 @@ class AuthNotifier extends _$AuthNotifier {
   Future<void> login(String email, String password) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() async {
-      final res = await ref.read(apiClientProvider).getAuthApi().issueToken(
+      final res = await ref
+          .read(apiClientProvider)
+          .getAuthApi()
+          .issueToken(
             tokenRequest: TokenRequest(email: email, password: password),
           );
       final pair = res.data!;
-      await ref.read(tokenStoreProvider).write(access: pair.accessToken, refresh: pair.refreshToken);
+      await ref
+          .read(tokenStoreProvider)
+          .write(access: pair.accessToken, refresh: pair.refreshToken);
       return pair.accessToken;
     });
   }

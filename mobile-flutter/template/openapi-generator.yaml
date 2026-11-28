@@ -1,10 +1,12 @@
 # openapi-generator-cli の設定。入力は web 側の契約ファイル。
 generatorName: dart-dio
-inputSpec: ../openapi/openapi.yaml      # モノレポ外なら git submodule かコピーしてパスを合わせる
+inputSpec: openapi/openapi.yaml      # モノレポ外なら git submodule かコピーしてパスを合わせる
 outputDir: lib/generated/api_client
+templateDir: tool/openapi-templates
 additionalProperties:
   pubName: api_client
-  pubLibrary: api_client
+  skipCopyWith: true
+  hideGenerationTimestamp: true
   serializationLibrary: json_serializable
   useEnumExtension: true
   nullableFields: true
