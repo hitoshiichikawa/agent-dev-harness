@@ -18,7 +18,7 @@
 
 ```
 make check        # 完了条件。format / analyze / test / 生成コード鮮度
-make gen          # OpenAPI → dart-dio クライアント、build_runner（freezed / riverpod / json）
+make gen          # 初回は make setup。同じ順序でクライアント生成 → クライアントとアプリの依存取得・コード生成
 make test         # flutter test
 make golden       # golden 画像を更新（UI 変更時。差分は目視して報告）
 make run          # flutter run（起動中のシミュレータ / エミュレータに）
@@ -89,7 +89,7 @@ test/features/<domain>/   Notifier のテスト、golden テスト
 ## 確認手段と証拠
 
 - `make run` → `make screenshot` でシミュレータの画面を取る（ビルドが重いので完了時のみ）
-- golden の差分画像（`test/failures/`）で見た目の変化を確かめ、報告に添える
+- golden の差分画像（`test/**/failures/`）で見た目の変化を確かめ、報告に添える
 
 ## プロジェクト固有（ここを埋める。当てはまらない欄は「該当なし」と書く）
 

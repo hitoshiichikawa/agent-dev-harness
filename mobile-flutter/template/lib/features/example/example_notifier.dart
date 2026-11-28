@@ -16,7 +16,7 @@ class ExampleNotifier extends _$ExampleNotifier {
     final repo = ref.read(exampleRepositoryProvider);
     state = await AsyncValue.guard(() async {
       final created = await repo.create(trimmed);
-      return [created, ...state.valueOrNull ?? []];
+      return [created, ...?state.value];
     });
   }
 }

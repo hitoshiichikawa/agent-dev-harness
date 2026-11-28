@@ -47,17 +47,19 @@ cp -r ../agent-dev-harness/web/.claude   .claude
 cp    ../agent-dev-harness/common/CLAUDE.md        .claude/CLAUDE.common.md
 cp -r ../agent-dev-harness/common/.claude/hooks    .claude/hooks/common
 
-# 各パターンの README「scaffold 手順」に従ってアプリ本体を生成
+# 各パターンの README に従ってアプリ本体を生成
 #   pnpm create vite / flutter create / xcodegen / dotnet restore など。
 #   template/ は設定・構造・最小コードだけを持ち、アプリ本体は各ツールの scaffold で作る
 
 # git を始めてから完了条件を通す。生成コードの鮮度の検査が git を使うので、git init が先。
 # 生成コードは git add してから check する（追跡していないと、検査が差分を見られず素通りする）
 git init
-task gen && git add -A && task check    # web。mobile / mac は make gen && git add -A && make check、windows は git add -A && make check
+task gen && git add -A && task check    # web。mac は make gen && git add -A && make check、windows は git add -A && make check
 
 # CLAUDE.md 末尾の「プロジェクト固有」節を埋める（ここだけが毎プロジェクト書く場所）
 ```
+
+Flutter は[初回セットアップ](mobile-flutter/README.md#初回セットアップ)のスクリプトで、空のアプリとハーネスをまとめて配置する。
 
 ### 2. 日々の開発
 
@@ -111,9 +113,10 @@ task gen && git add -A && task check    # web。mobile / mac は make gen && git
 
 ### テンプレートの状態
 
-- **template/ のコードは実ビルドで検証していない。** 生成コード（oapi-codegen、sqlc、orval、freezed、riverpod_generator 等）が存在する前提で書いてあり、初回 scaffold で `gen` を回したときに生成される型名・引数名との細かいズレが出る可能性がある。最初のプロジェクトで潰し、直したものをこのリポジトリに反映する
+- **Flutter 雛形**は新規アプリへの適用から生成・解析・テスト・基準画像との比較まで [CI](.github/workflows/mobile-flutter.yml) で検証する。
+- **他のパターンの template/ のコードは実ビルドで検証していない。** 生成コード（oapi-codegen、sqlc、orval、freezed、riverpod_generator 等）が存在する前提で書いてあり、初回 scaffold で `gen` を回したときに生成される型名・引数名との細かいズレが出る可能性がある。最初のプロジェクトで潰し、直したものをこのリポジトリに反映する
 - **フックは試験している。** `bash tests/run.sh` が各パターンを一時ディレクトリに組み立て、macOS 標準の bash 3.2 と新しい bash の両方でガードを回す。Windows の Git Bash 上と、フォーマッタ・lint を呼ぶ分岐（道具が要る）は未検証
-- `package.json` / `pubspec.yaml` / `Directory.Packages.props` のバージョンは「意図のメモ」。scaffold 時にパッケージマネージャに解決させ、ロックファイルを正とする
+- `package.json` / `Directory.Packages.props` のバージョンは「意図のメモ」。scaffold 時にパッケージマネージャに解決させ、ロックファイルを正とする
 - Go の module path（`github.com/ORG/APP/api`）、Swift / .NET の `MyApp`、Flutter の `my_app` はプレースホルダ。scaffold 時に一括置換する
 
 ### フックと権限

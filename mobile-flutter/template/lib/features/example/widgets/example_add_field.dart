@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ExampleAddField extends StatefulWidget {
   const ExampleAddField({required this.onSubmit, super.key});
@@ -24,7 +24,10 @@ class _ExampleAddFieldState extends State<ExampleAddField> {
       padding: const EdgeInsets.all(8),
       child: TextField(
         controller: _controller,
-        decoration: const InputDecoration(hintText: 'name', border: OutlineInputBorder()),
+        decoration: const InputDecoration(
+          hintText: 'name',
+          border: OutlineInputBorder(),
+        ),
         onSubmitted: (v) {
           widget.onSubmit(v);
           _controller.clear();

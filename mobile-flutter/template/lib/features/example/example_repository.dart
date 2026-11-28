@@ -22,7 +22,9 @@ class ApiExampleRepository implements ExampleRepository {
 
   @override
   Future<Example> create(String name) async {
-    final res = await _api.createExample(exampleCreate: ExampleCreate(name: name));
+    final res = await _api.createExample(
+      exampleCreate: ExampleCreate(name: name),
+    );
     return res.data!;
   }
 }
